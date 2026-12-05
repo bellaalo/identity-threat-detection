@@ -1,0 +1,27 @@
+title: AWS IAM access key created
+id: bd325741-5e57-4e16-8a22-686bc8afc00c
+status: experimental
+description: >
+  CreateAccessKey succeeded. MITRE names this API under T1098.001. CloudTrail
+  does not include the secret access key. Reference rule id aws_create_access_key.
+references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateAccessKey.html
+  - https://attack.mitre.org/techniques/T1098/001/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.persistence
+  - attack.t1098.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: CreateAccessKey
+  errors:
+    errorCode: "*"
+  condition: selection and not errors
+falsepositives:
+  - A user rotating their own access key through an approved process
+level: medium

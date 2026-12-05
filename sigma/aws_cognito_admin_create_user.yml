@@ -1,0 +1,28 @@
+title: Amazon Cognito admin created a user and suppressed the invitation
+id: d0cf17db-deeb-4699-8493-6950f2d8a018
+status: experimental
+description: >
+  AdminCreateUser with messageAction SUPPRESS. Cognito then does not send the
+  invitation. The username is redacted. Reference rule id
+  aws_cognito_admin_create_user, mapped to T1136.003.
+references:
+  - https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html
+  - https://docs.aws.amazon.com/cognito/latest/developerguide/logging-using-cloudtrail.html
+  - https://attack.mitre.org/techniques/T1136/003/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.persistence
+  - attack.t1136.003
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: cognito-idp.amazonaws.com
+    eventName: AdminCreateUser
+    requestParameters.messageAction: SUPPRESS
+  condition: selection
+falsepositives:
+  - A migration that creates users and delivers the password out of band
+level: medium

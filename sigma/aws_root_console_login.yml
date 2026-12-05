@@ -1,0 +1,32 @@
+title: AWS root user console sign-in
+id: 89c52f69-f7ed-48c2-9e87-1aa868089da5
+status: experimental
+description: >
+  Successful AWS Management Console sign-in by the account root user.
+  CloudTrail records eventSource signin.amazonaws.com, eventName ConsoleLogin,
+  userIdentity.type Root, and responseElements.ConsoleLogin Success.
+  This is a reference Sigma expression of the demo rule aws_root_console_login.
+references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+  - https://attack.mitre.org/techniques/T1078/004/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.initial_access
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.defense_evasion
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    userIdentity.type: Root
+    responseElements.ConsoleLogin: Success
+  condition: selection
+falsepositives:
+  - A break-glass root sign-in that your account procedure expects
+level: critical
