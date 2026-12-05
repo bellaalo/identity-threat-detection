@@ -1,0 +1,1139 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEANAYA",
+        "accountId": "123456789012",
+        "userName": "anaya",
+        "arn": "arn:aws:iam::123456789012:user/anaya"
+      },
+      "eventTime": "2026-04-02T15:00:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "Yes"
+      },
+      "eventID": "evt-01-baseline",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLE:JohnDoe",
+        "arn": "arn:aws:sts::123456789012:assumed-role/DemoReadOnly/JohnDoe",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLE",
+            "arn": "arn:aws:iam::123456789012:role/DemoReadOnly",
+            "accountId": "123456789012",
+            "userName": "DemoReadOnly"
+          },
+          "attributes": {
+            "creationDate": "2026-04-02T15:10:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-04-02T15:10:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.11",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-02-federated",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEANAYA",
+        "accountId": "123456789012",
+        "userName": "anaya",
+        "arn": "arn:aws:iam::123456789012:user/anaya"
+      },
+      "eventTime": "2026-04-02T15:20:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.20",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-03-no-mfa",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEANAYA",
+        "accountId": "123456789012",
+        "userName": "anaya",
+        "arn": "arn:aws:iam::123456789012:user/anaya"
+      },
+      "eventTime": "2026-04-02T15:40:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "Yes"
+      },
+      "eventID": "evt-04-tokyo",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "Root",
+        "principalId": "123456789012",
+        "arn": "arn:aws:iam::123456789012:root",
+        "accountId": "123456789012",
+        "accessKeyId": ""
+      },
+      "eventTime": "2026-04-02T16:00:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "Yes"
+      },
+      "eventID": "evt-05-root",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "Root",
+        "principalId": "123456789012",
+        "arn": "arn:aws:iam::123456789012:root",
+        "accountId": "123456789012",
+        "accessKeyId": ""
+      },
+      "eventTime": "2026-04-02T16:05:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "DeactivateMFADevice",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.30",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "userName": "AWS ROOT USER",
+        "serialNumber": "arn:aws:iam::123456789012:mfa/root-account-mfa-device"
+      },
+      "responseElements": null,
+      "eventID": "evt-06-deactivate-mfa",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEOPERATOR",
+        "accountId": "123456789012",
+        "userName": "operator",
+        "arn": "arn:aws:iam::123456789012:user/operator"
+      },
+      "eventTime": "2026-04-02T16:06:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.40",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "userName": "anaya",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      "responseElements": null,
+      "eventID": "evt-07-attach-admin",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEOPERATOR",
+        "accountId": "123456789012",
+        "userName": "operator",
+        "arn": "arn:aws:iam::123456789012:user/operator"
+      },
+      "eventTime": "2026-04-02T16:07:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.40",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "userName": "anaya"
+      },
+      "responseElements": {
+        "accessKey": {
+          "userName": "anaya",
+          "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+          "status": "Active",
+          "createDate": "2026-04-02T16:07:00Z"
+        }
+      },
+      "eventID": "evt-08-access-key",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEOPERATOR",
+        "accountId": "123456789012",
+        "userName": "operator",
+        "arn": "arn:aws:iam::123456789012:user/operator"
+      },
+      "eventTime": "2026-04-02T16:08:00Z",
+      "eventSource": "cognito-idp.amazonaws.com",
+      "eventName": "AdminSetUserPassword",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.40",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "userPoolId": "us-east-1_Example",
+        "username": "HIDDEN_DUE_TO_SECURITY_REASONS",
+        "password": "HIDDEN_DUE_TO_SECURITY_REASONS",
+        "permanent": true
+      },
+      "responseElements": null,
+      "additionalEventData": {
+        "sub": "704b1e47-34fe-40e9-8c41-504997494531"
+      },
+      "eventID": "evt-09-set-password",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEOPERATOR",
+        "accountId": "123456789012",
+        "userName": "operator",
+        "arn": "arn:aws:iam::123456789012:user/operator"
+      },
+      "eventTime": "2026-04-02T16:09:00Z",
+      "eventSource": "cognito-idp.amazonaws.com",
+      "eventName": "AdminCreateUser",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.40",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "userPoolId": "us-east-1_Example",
+        "username": "HIDDEN_DUE_TO_SECURITY_REASONS",
+        "messageAction": "SUPPRESS",
+        "temporaryPassword": "HIDDEN_DUE_TO_SECURITY_REASONS"
+      },
+      "responseElements": null,
+      "additionalEventData": {
+        "sub": "704b1e47-34fe-40e9-8c41-504997494531"
+      },
+      "eventID": "evt-10-create-user",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB",
+        "accountId": "123456789012",
+        "userName": "bob"
+      },
+      "eventTime": "2026-04-02T16:10:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.40",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-11-bob-0",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB",
+        "accountId": "123456789012",
+        "userName": "bob"
+      },
+      "eventTime": "2026-04-02T16:11:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.40",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-11-bob-1",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB",
+        "accountId": "123456789012",
+        "userName": "bob"
+      },
+      "eventTime": "2026-04-02T16:12:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.40",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-11-bob-2",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB",
+        "accountId": "123456789012",
+        "userName": "bob"
+      },
+      "eventTime": "2026-04-02T16:13:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.40",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-11-bob-3",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB",
+        "accountId": "123456789012",
+        "userName": "bob"
+      },
+      "eventTime": "2026-04-02T16:14:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.40",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-11-bob-4",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB",
+        "accountId": "123456789012",
+        "userName": "bob"
+      },
+      "eventTime": "2026-04-02T16:15:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.40",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-11-bob-5",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEADA",
+        "accountId": "123456789012",
+        "userName": "ada"
+      },
+      "eventTime": "2026-04-02T16:20:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-12-spray-ada",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBEA",
+        "accountId": "123456789012",
+        "userName": "bea"
+      },
+      "eventTime": "2026-04-02T16:21:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-12-spray-bea",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECIO",
+        "accountId": "123456789012",
+        "userName": "cio"
+      },
+      "eventTime": "2026-04-02T16:22:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-12-spray-cio",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDEE",
+        "accountId": "123456789012",
+        "userName": "dee"
+      },
+      "eventTime": "2026-04-02T16:23:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-12-spray-dee",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEELI",
+        "accountId": "123456789012",
+        "userName": "eli"
+      },
+      "eventTime": "2026-04-02T16:24:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-12-spray-eli",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFAY",
+        "accountId": "123456789012",
+        "userName": "fay"
+      },
+      "eventTime": "2026-04-02T16:25:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-12-spray-fay",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEGIA",
+        "accountId": "123456789012",
+        "userName": "gia"
+      },
+      "eventTime": "2026-04-02T16:26:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-12-spray-gia",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEHAL",
+        "accountId": "123456789012",
+        "userName": "hal"
+      },
+      "eventTime": "2026-04-02T16:27:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (reference-demo)",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MobileVersion": "No",
+        "MFAUsed": "No"
+      },
+      "eventID": "evt-12-spray-hal",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.signin.aws.amazon.com"
+      },
+      "errorMessage": "Failed authentication"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEOPERATOR",
+        "accountId": "123456789012",
+        "userName": "operator",
+        "arn": "arn:aws:iam::123456789012:user/operator"
+      },
+      "eventTime": "2026-04-02T16:30:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.40",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "userName": "anaya",
+        "policyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      },
+      "responseElements": null,
+      "eventID": "evt-13-readonly",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEOPERATOR",
+        "accountId": "123456789012",
+        "userName": "operator",
+        "arn": "arn:aws:iam::123456789012:user/operator"
+      },
+      "eventTime": "2026-04-02T16:31:00Z",
+      "eventSource": "cognito-idp.amazonaws.com",
+      "eventName": "AdminSetUserPassword",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.40",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "userPoolId": "us-east-1_Example",
+        "username": "HIDDEN_DUE_TO_SECURITY_REASONS",
+        "password": "HIDDEN_DUE_TO_SECURITY_REASONS",
+        "permanent": false
+      },
+      "responseElements": null,
+      "additionalEventData": {
+        "sub": "704b1e47-34fe-40e9-8c41-504997494531"
+      },
+      "eventID": "evt-14-temporary-password",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEOPERATOR",
+        "accountId": "123456789012",
+        "userName": "operator",
+        "arn": "arn:aws:iam::123456789012:user/operator"
+      },
+      "eventTime": "2026-04-02T16:32:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "PutUserPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.40",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "userName": "anaya",
+        "policyName": "inline-admin",
+        "policyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%22%2A%22%2C%22Resource%22%3A%22%2A%22%7D%5D%7D"
+      },
+      "responseElements": null,
+      "eventID": "evt-15-inline-admin",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEOPERATOR",
+        "accountId": "123456789012",
+        "userName": "operator",
+        "arn": "arn:aws:iam::123456789012:user/operator"
+      },
+      "eventTime": "2026-04-02T16:33:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.40",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "userName": "anaya",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      "responseElements": null,
+      "eventID": "evt-16-denied-attach",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "errorCode": "AccessDenied",
+      "errorMessage": "Reference demo error"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEOPERATOR",
+        "accountId": "123456789012",
+        "userName": "operator",
+        "arn": "arn:aws:iam::123456789012:user/operator"
+      },
+      "eventTime": "2026-04-02T16:34:00Z",
+      "eventSource": "cognito-idp.amazonaws.com",
+      "eventName": "UpdateUserPool",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.40",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "userPoolId": "us-east-1_Example",
+        "mfaConfiguration": "ON"
+      },
+      "responseElements": null,
+      "additionalEventData": {},
+      "eventID": "evt-17-pool-mfa-on",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "accountId": "123456789012"
+      },
+      "eventTime": "2026-04-02T16:40:00Z",
+      "eventSource": "cognito-idp.amazonaws.com",
+      "eventName": "InitiateAuth",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "clientId": "1example23456789",
+        "authFlow": "USER_PASSWORD_AUTH",
+        "authParameters": "HIDDEN_DUE_TO_SECURITY_REASONS"
+      },
+      "responseElements": null,
+      "additionalEventData": {},
+      "eventID": "evt-18-cognito-fail-0",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "errorCode": "NotAuthorizedException",
+      "errorMessage": "Incorrect username or password."
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "accountId": "123456789012"
+      },
+      "eventTime": "2026-04-02T16:41:00Z",
+      "eventSource": "cognito-idp.amazonaws.com",
+      "eventName": "InitiateAuth",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "clientId": "1example23456789",
+        "authFlow": "USER_PASSWORD_AUTH",
+        "authParameters": "HIDDEN_DUE_TO_SECURITY_REASONS"
+      },
+      "responseElements": null,
+      "additionalEventData": {},
+      "eventID": "evt-18-cognito-fail-1",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "errorCode": "NotAuthorizedException",
+      "errorMessage": "Incorrect username or password."
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "accountId": "123456789012"
+      },
+      "eventTime": "2026-04-02T16:42:00Z",
+      "eventSource": "cognito-idp.amazonaws.com",
+      "eventName": "InitiateAuth",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "clientId": "1example23456789",
+        "authFlow": "USER_PASSWORD_AUTH",
+        "authParameters": "HIDDEN_DUE_TO_SECURITY_REASONS"
+      },
+      "responseElements": null,
+      "additionalEventData": {},
+      "eventID": "evt-18-cognito-fail-2",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "errorCode": "NotAuthorizedException",
+      "errorMessage": "Incorrect username or password."
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "accountId": "123456789012"
+      },
+      "eventTime": "2026-04-02T16:43:00Z",
+      "eventSource": "cognito-idp.amazonaws.com",
+      "eventName": "InitiateAuth",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "clientId": "1example23456789",
+        "authFlow": "USER_PASSWORD_AUTH",
+        "authParameters": "HIDDEN_DUE_TO_SECURITY_REASONS"
+      },
+      "responseElements": null,
+      "additionalEventData": {},
+      "eventID": "evt-18-cognito-fail-3",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "errorCode": "NotAuthorizedException",
+      "errorMessage": "Incorrect username or password."
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "accountId": "123456789012"
+      },
+      "eventTime": "2026-04-02T16:44:00Z",
+      "eventSource": "cognito-idp.amazonaws.com",
+      "eventName": "InitiateAuth",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "clientId": "1example23456789",
+        "authFlow": "USER_PASSWORD_AUTH",
+        "authParameters": "HIDDEN_DUE_TO_SECURITY_REASONS"
+      },
+      "responseElements": null,
+      "additionalEventData": {},
+      "eventID": "evt-18-cognito-fail-4",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "errorCode": "NotAuthorizedException",
+      "errorMessage": "Incorrect username or password."
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "accountId": "123456789012"
+      },
+      "eventTime": "2026-04-02T16:45:00Z",
+      "eventSource": "cognito-idp.amazonaws.com",
+      "eventName": "InitiateAuth",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "aws-cli/2.15.0 reference-demo",
+      "requestParameters": {
+        "clientId": "1example23456789",
+        "authFlow": "USER_PASSWORD_AUTH",
+        "authParameters": "HIDDEN_DUE_TO_SECURITY_REASONS"
+      },
+      "responseElements": null,
+      "additionalEventData": {},
+      "eventID": "evt-18-cognito-fail-5",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "errorCode": "NotAuthorizedException",
+      "errorMessage": "Incorrect username or password."
+    }
+  ]
+}

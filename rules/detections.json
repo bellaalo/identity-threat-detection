@@ -1,0 +1,385 @@
+{
+  "catalog_version": 1,
+  "reference_demo": true,
+  "suppress": {
+    "principals": [],
+    "source_ips": []
+  },
+  "failure_observation": {
+    "cognito_error_codes": [
+      "NotAuthorizedException",
+      "UserNotFoundException"
+    ]
+  },
+  "rules": [
+    {
+      "id": "aws_root_console_login",
+      "enabled": true,
+      "severity": "critical",
+      "title": "Root user console sign-in",
+      "description": "A successful AWS Management Console sign-in by the account root user. Root sign-in is recorded as ConsoleLogin with userIdentity.type Root.\n",
+      "mitre": {
+        "technique": "T1078.004",
+        "name": "Valid Accounts: Cloud Accounts",
+        "tactics": [
+          "initial-access",
+          "persistence",
+          "privilege-escalation",
+          "defense-evasion"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/004/"
+      },
+      "nist": [
+        "AU-2",
+        "AU-3",
+        "AU-6",
+        "AU-6(1)",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)",
+        "SI-4(20)"
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "aws_root_api_activity",
+      "enabled": true,
+      "severity": "critical",
+      "title": "Root user API activity",
+      "description": "The root user called an API. ConsoleLogin is covered by the root sign-in rule. Read-only calls are ignored. CheckMfa is not an API call.\n",
+      "mitre": {
+        "technique": "T1078.004",
+        "name": "Valid Accounts: Cloud Accounts",
+        "tactics": [
+          "persistence",
+          "privilege-escalation",
+          "defense-evasion"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/004/"
+      },
+      "nist": [
+        "AU-2",
+        "AU-6",
+        "AU-6(1)",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)",
+        "SI-4(20)"
+      ],
+      "parameters": {
+        "include_errors": true
+      }
+    },
+    {
+      "id": "aws_console_login_without_mfa",
+      "enabled": true,
+      "severity": "medium",
+      "title": "Console sign-in without MFA",
+      "description": "An IAM user or the root user signed in to the console and additionalEventData.MFAUsed is No. Federated sign-ins are excluded because AWS sets MFAUsed to No for those events regardless of the identity provider.\n",
+      "mitre": {
+        "technique": "T1078.004",
+        "name": "Valid Accounts: Cloud Accounts",
+        "tactics": [
+          "initial-access",
+          "persistence",
+          "defense-evasion"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/004/"
+      },
+      "nist": [
+        "AU-2",
+        "AU-3",
+        "AU-6",
+        "AU-6(1)",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)"
+      ],
+      "parameters": {
+        "identity_types": [
+          "IAMUser",
+          "Root"
+        ]
+      }
+    },
+    {
+      "id": "aws_mfa_disabled",
+      "enabled": true,
+      "severity": "high",
+      "title": "MFA disabled",
+      "description": "An MFA device was deactivated, a Cognito user pool MFA configuration was set to OFF, or a Cognito user MFA preference call disabled every factor it supplied. Turning off SMS while leaving a software token enabled does not match.\n",
+      "mitre": {
+        "technique": "T1556.006",
+        "name": "Modify Authentication Process: Multi-Factor Authentication",
+        "tactics": [
+          "credential-access",
+          "defense-evasion",
+          "persistence"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1556/006/"
+      },
+      "nist": [
+        "AU-2",
+        "AU-6",
+        "AU-6(1)",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)"
+      ],
+      "parameters": {
+        "include_errors": false
+      }
+    },
+    {
+      "id": "aws_impossible_travel",
+      "enabled": true,
+      "severity": "high",
+      "title": "Impossible travel on console sign-in",
+      "description": "Two successful console sign-ins for the same principal are farther apart than a commercial flight could cover in the elapsed time. The first located sign-in only sets a baseline. Unresolved IP addresses are skipped. ATT&CK has no separate impossible-travel technique; this is anomalous use of a valid cloud account.\n",
+      "mitre": {
+        "technique": "T1078.004",
+        "name": "Valid Accounts: Cloud Accounts",
+        "tactics": [
+          "initial-access",
+          "persistence",
+          "defense-evasion"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/004/"
+      },
+      "nist": [
+        "AU-6",
+        "AU-6(1)",
+        "AU-7",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)",
+        "SI-4(13)",
+        "SI-4(16)"
+      ],
+      "parameters": {
+        "max_speed_kmh": 1000,
+        "min_distance_km": 500
+      }
+    },
+    {
+      "id": "aws_new_country",
+      "enabled": true,
+      "severity": "medium",
+      "title": "Console sign-in from a new country",
+      "description": "A successful console sign-in resolved to a country this principal has not used before, after at least one earlier country was recorded. The first country is a baseline, not an alert.\n",
+      "mitre": {
+        "technique": "T1078.004",
+        "name": "Valid Accounts: Cloud Accounts",
+        "tactics": [
+          "initial-access",
+          "persistence",
+          "defense-evasion"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/004/"
+      },
+      "nist": [
+        "AU-6",
+        "AU-6(1)",
+        "AU-7",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)",
+        "SI-4(13)"
+      ],
+      "parameters": {
+        "min_prior_countries": 1
+      }
+    },
+    {
+      "id": "aws_password_spray",
+      "enabled": true,
+      "severity": "high",
+      "title": "Password spray against console or Cognito",
+      "description": "Many distinct principals failed authentication from one source address inside the window. Console failures contribute a user name. Cognito failures whose username is redacted do not count as extra principals.\n",
+      "mitre": {
+        "technique": "T1110.003",
+        "name": "Brute Force: Password Spraying",
+        "tactics": [
+          "credential-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1110/003/"
+      },
+      "nist": [
+        "AU-2",
+        "AU-6",
+        "AU-6(1)",
+        "AU-7",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)",
+        "SI-4(16)"
+      ],
+      "parameters": {
+        "window_seconds": 600,
+        "distinct_principals": 8
+      }
+    },
+    {
+      "id": "aws_repeated_auth_failures",
+      "enabled": true,
+      "severity": "medium",
+      "title": "Repeated authentication failures",
+      "description": "One principal accumulated many console failures, or one source address accumulated many Cognito failures whose usernames CloudTrail redacted. The redacted case is a volume signal, not proof of a single account.\n",
+      "mitre": {
+        "technique": "T1110.001",
+        "name": "Brute Force: Password Guessing",
+        "tactics": [
+          "credential-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1110/001/"
+      },
+      "nist": [
+        "AU-2",
+        "AU-6",
+        "AU-6(1)",
+        "AU-7",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)",
+        "SI-4(16)"
+      ],
+      "parameters": {
+        "window_seconds": 600,
+        "failure_count": 6
+      }
+    },
+    {
+      "id": "aws_privilege_escalation_policy",
+      "enabled": true,
+      "severity": "high",
+      "title": "Privilege escalation through an IAM policy change",
+      "description": "A managed policy whose name is in the risky set was attached, or an inline policy or policy version allows a configured admin action on Resource *. MITRE cites AttachUserPolicy as an example of Additional Cloud Roles. Failed calls are ignored unless include_errors is true.\n",
+      "mitre": {
+        "technique": "T1098.003",
+        "name": "Account Manipulation: Additional Cloud Roles",
+        "tactics": [
+          "persistence",
+          "privilege-escalation"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1098/003/"
+      },
+      "nist": [
+        "AU-2",
+        "AU-3",
+        "AU-6",
+        "AU-6(1)",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)",
+        "SI-4(20)"
+      ],
+      "parameters": {
+        "include_errors": false,
+        "actor_allowlist": [],
+        "risky_policy_names": [
+          "AdministratorAccess",
+          "IAMFullAccess",
+          "PowerUserAccess"
+        ],
+        "risky_actions": [
+          "*",
+          "iam:*"
+        ]
+      }
+    },
+    {
+      "id": "aws_create_access_key",
+      "enabled": true,
+      "severity": "medium",
+      "title": "IAM access key created",
+      "description": "CreateAccessKey added a long-lived key. MITRE names this API under Additional Cloud Credentials. The secret access key is not read from the event and is not included in the alert.\n",
+      "mitre": {
+        "technique": "T1098.001",
+        "name": "Account Manipulation: Additional Cloud Credentials",
+        "tactics": [
+          "persistence"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1098/001/"
+      },
+      "nist": [
+        "AU-2",
+        "AU-3",
+        "AU-6",
+        "AU-6(1)",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)"
+      ],
+      "parameters": {
+        "include_errors": false
+      }
+    },
+    {
+      "id": "aws_cognito_admin_set_user_password",
+      "enabled": true,
+      "severity": "high",
+      "title": "Cognito admin set a user password",
+      "description": "AdminSetUserPassword with permanent true lets the caller choose a password that can be used immediately. Username and password are redacted. There is no ATT&CK sub-technique that names this Cognito API, so the mapping stays at Account Manipulation (T1098).\n",
+      "mitre": {
+        "technique": "T1098",
+        "name": "Account Manipulation",
+        "tactics": [
+          "persistence",
+          "privilege-escalation"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1098/"
+      },
+      "nist": [
+        "AU-2",
+        "AU-6",
+        "AU-6(1)",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)"
+      ],
+      "parameters": {
+        "include_errors": false,
+        "alert_on_temporary": false
+      }
+    },
+    {
+      "id": "aws_cognito_admin_create_user",
+      "enabled": true,
+      "severity": "medium",
+      "title": "Cognito user created with invitation suppressed",
+      "description": "AdminCreateUser with messageAction SUPPRESS creates a user without sending the invitation message. Ordinary admin invites that omit messageAction do not match. The username is redacted.\n",
+      "mitre": {
+        "technique": "T1136.003",
+        "name": "Create Account: Cloud Account",
+        "tactics": [
+          "persistence"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1136/003/"
+      },
+      "nist": [
+        "AU-2",
+        "AU-6",
+        "AU-6(1)",
+        "AU-12",
+        "SI-4",
+        "SI-4(2)",
+        "SI-4(5)"
+      ],
+      "parameters": {
+        "include_errors": false,
+        "message_action": "SUPPRESS"
+      }
+    }
+  ]
+}

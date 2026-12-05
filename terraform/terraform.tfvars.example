@@ -1,0 +1,4 @@
+aws_region              = "us-east-1"
+name_prefix             = "iam-threat-detect-demo"
+alert_email             = ""
+create_cloudtrail_trail = false

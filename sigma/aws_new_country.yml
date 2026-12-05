@@ -1,0 +1,28 @@
+title: AWS console sign-in used by the new-country correlation
+id: 12b35b2d-310e-45fe-ba33-f09ba8ab67e8
+status: experimental
+description: >
+  Base selection of successful console sign-ins. The new-country rule keeps
+  a per-principal set of countries and alerts when a later sign-in resolves
+  to a country that is not in that set. Sigma cannot express that baseline.
+  Reference rule id aws_new_country. Mapped to T1078.004.
+references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+  - https://attack.mitre.org/techniques/T1078/004/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.initial_access
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    responseElements.ConsoleLogin: Success
+  condition: selection
+falsepositives:
+  - Every legitimate console sign-in. Do not page on this selection alone.
+level: informational
