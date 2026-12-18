@@ -1,0 +1,39 @@
+title: AWS MFA device removed or Cognito pool MFA turned off
+id: 20fa9826-1609-4199-a91f-ffa34e2bce2e
+status: experimental
+description: >
+  IAM DeactivateMFADevice or DeleteVirtualMFADevice, or Cognito UpdateUserPool
+  with mfaConfiguration OFF. The reference engine also alerts when
+  AdminSetUserMFAPreference or SetUserMFAPreference sets every supplied factor
+  to disabled. That boolean check is not expressed here, because a Sigma
+  selection on the API name alone would also match calls that enable MFA.
+  Reference rule id aws_mfa_disabled.
+references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeactivateMFADevice.html
+  - https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html
+  - https://attack.mitre.org/techniques/T1556/006/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.credential_access
+  - attack.defense_evasion
+  - attack.persistence
+  - attack.t1556.006
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  iam_device:
+    eventSource: iam.amazonaws.com
+    eventName:
+      - DeactivateMFADevice
+      - DeleteVirtualMFADevice
+  cognito_pool:
+    eventSource: cognito-idp.amazonaws.com
+    eventName: UpdateUserPool
+    requestParameters.mfaConfiguration: "OFF"
+  condition: iam_device or cognito_pool
+falsepositives:
+  - An administrator replacing a lost MFA device
+  - A user pool being retired
+level: high

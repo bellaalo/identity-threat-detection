@@ -1,0 +1,30 @@
+title: Repeated AWS console sign-in failures for one user
+id: e11aacfb-d09e-42de-8a41-4d1776027de2
+status: experimental
+description: >
+  Six or more failed console sign-ins for the same user name and source
+  address within 10 minutes. The reference engine also counts Cognito
+  authentication failures per source address when the username is redacted,
+  and reports that case as a volume signal. Reference rule id
+  aws_repeated_auth_failures.
+references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+  - https://attack.mitre.org/techniques/T1110/001/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+correlation:
+  type: event_count
+  rules:
+    - 30b09eef-5fe4-45d9-875c-9eadcb77701c
+  group-by:
+    - sourceIPAddress
+    - userIdentity.userName
+  timespan: 10m
+  condition:
+    gte: 6
+falsepositives:
+  - A user who has forgotten a password and retries
+level: medium

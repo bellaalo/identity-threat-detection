@@ -1,0 +1,33 @@
+title: Amazon Cognito authentication API failure
+id: 35aaf4df-2f28-4d86-8b32-87cb318ea122
+status: experimental
+description: >
+  InitiateAuth, AdminInitiateAuth, or RespondToAuthChallenge failed with
+  NotAuthorizedException or UserNotFoundException. Cognito redacts usernames
+  in CloudTrail, so this selection cannot group by user. Building block for
+  the reference engine's failure-volume logic.
+references:
+  - https://docs.aws.amazon.com/cognito/latest/developerguide/logging-using-cloudtrail.html
+  - https://attack.mitre.org/techniques/T1110/001/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: cognito-idp.amazonaws.com
+    eventName:
+      - InitiateAuth
+      - AdminInitiateAuth
+      - RespondToAuthChallenge
+    errorCode:
+      - NotAuthorizedException
+      - UserNotFoundException
+  condition: selection
+falsepositives:
+  - A mobile client retrying a saved password
+level: low

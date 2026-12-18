@@ -1,0 +1,31 @@
+title: AWS console sign-in used by the impossible-travel correlation
+id: c010353a-f590-4ea9-9b38-4fcfb778393e
+status: experimental
+description: >
+  Base selection of successful console sign-ins. Impossible travel compares
+  successive sign-ins for one principal using distance and elapsed time.
+  Sigma has no geographic operator, so this file does not alert on its own
+  in the way the reference engine does. Deploy the engine rule
+  aws_impossible_travel, not this selection, if you want the correlation.
+  The engine maps the correlation to T1078.004 because ATT&CK has no
+  impossible-travel technique.
+references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+  - https://attack.mitre.org/techniques/T1078/004/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.initial_access
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    responseElements.ConsoleLogin: Success
+  condition: selection
+falsepositives:
+  - Every legitimate console sign-in. Do not page on this selection alone.
+level: informational

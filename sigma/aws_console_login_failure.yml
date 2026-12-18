@@ -1,0 +1,28 @@
+title: AWS Management Console sign-in failure
+id: 30b09eef-5fe4-45d9-875c-9eadcb77701c
+status: experimental
+description: >
+  One failed console sign-in. Building block for the password-spray and
+  repeated-failure correlations. The AWS sample unsuccessful sign-in uses
+  responseElements.ConsoleLogin Failure and errorMessage "Failed authentication".
+  IAM user failures include userIdentity.userName and may omit the ARN.
+references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+  - https://attack.mitre.org/techniques/T1110/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.credential_access
+  - attack.t1110
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    responseElements.ConsoleLogin: Failure
+  condition: selection
+falsepositives:
+  - A person mistyping a password
+level: low

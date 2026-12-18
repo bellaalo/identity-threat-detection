@@ -1,0 +1,40 @@
+{
+  "reference_demo": true,
+  "locations": [
+    {
+      "cidr": "192.0.2.0/25",
+      "country": "US",
+      "city": "New York (fixture)",
+      "latitude": 40.7128,
+      "longitude": -74.006
+    },
+    {
+      "cidr": "192.0.2.128/25",
+      "country": "US",
+      "city": "Chicago (fixture)",
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    {
+      "cidr": "198.51.100.0/24",
+      "country": "DE",
+      "city": "Frankfurt (fixture)",
+      "latitude": 50.1109,
+      "longitude": 8.6821
+    },
+    {
+      "cidr": "203.0.113.0/25",
+      "country": "JP",
+      "city": "Tokyo (fixture)",
+      "latitude": 35.6762,
+      "longitude": 139.6503
+    },
+    {
+      "cidr": "203.0.113.128/25",
+      "country": "AU",
+      "city": "Sydney (fixture)",
+      "latitude": -33.8688,
+      "longitude": 151.2093
+    }
+  ]
+}

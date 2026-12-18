@@ -1,0 +1,36 @@
+title: AWS console sign-in without MFA
+id: 017b5091-b9fc-45d0-a274-eae7eecdad95
+status: experimental
+description: >
+  IAM user or root console sign-in where additionalEventData.MFAUsed is No.
+  AWS documents that MFAUsed is Yes only for an IAM user or root user who
+  used MFA. AssumedRole console sign-ins are excluded because MFAUsed is No
+  for federated users even when the identity provider required MFA.
+  Reference rule id aws_console_login_without_mfa.
+references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+  - https://attack.mitre.org/techniques/T1078/004/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.initial_access
+  - attack.persistence
+  - attack.defense_evasion
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    responseElements.ConsoleLogin: Success
+    additionalEventData.MFAUsed: "No"
+    userIdentity.type:
+      - IAMUser
+      - Root
+  condition: selection
+falsepositives:
+  - An IAM user who is not yet enrolled in MFA
+  - A legacy break-glass user excluded from the account MFA policy
+level: medium

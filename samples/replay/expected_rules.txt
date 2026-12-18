@@ -1,0 +1,12 @@
+aws_cognito_admin_create_user
+aws_cognito_admin_set_user_password
+aws_console_login_without_mfa
+aws_create_access_key
+aws_impossible_travel
+aws_mfa_disabled
+aws_new_country
+aws_password_spray
+aws_privilege_escalation_policy
+aws_repeated_auth_failures
+aws_root_api_activity
+aws_root_console_login

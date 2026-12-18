@@ -1,0 +1,20 @@
+[project]
+name = "iam-threat-detect"
+version = "0.1.0"
+description = "Reference demo of identity threat detection on AWS sign-in, IAM, and Cognito events."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["PyYAML>=6.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

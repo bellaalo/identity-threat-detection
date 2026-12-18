@@ -1,0 +1,30 @@
+title: AWS root user API activity
+id: b5ffd926-a174-4588-a3ce-e787b60a97c0
+status: experimental
+description: >
+  Root called an IAM API. The demo rule also flags root calls on other
+  event sources when those events are delivered to the function. Read-only
+  calls are excluded. Reference rule id aws_root_api_activity.
+references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+  - https://attack.mitre.org/techniques/T1078/004/
+author: IAM threat detection reference project
+date: 2026-12-05
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.defense_evasion
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventType: AwsApiCall
+    userIdentity.type: Root
+    readOnly: false
+  condition: selection
+falsepositives:
+  - Intentional root use while closing the account or recovering MFA
+level: critical
