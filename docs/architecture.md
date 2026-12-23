@@ -2,25 +2,15 @@
 
 This is the reference deployment. It is a demo of the detection path, not a security operations platform.
 
-```mermaid
-flowchart LR
-  signin[Console sign-in]
-  iam[IAM API]
-  cognito[Cognito user pools]
-  signin --> trail[CloudTrail management trail]
-  iam --> trail
-  cognito --> trail
-  trail --> bus[EventBridge default bus]
-  bus --> rules[Sign-in, IAM, and Cognito rules]
-  rules --> lambda[Python Lambda]
-  catalog[Detection YAML] --> lambda
-  lambda --> state[DynamoDB baseline]
-  lambda --> sns[SNS findings]
-  trail --> bucket[S3 log bucket]
-  bucket --> athena[Athena review queries]
-```
+![Reference deployment and local replay: sandbox CloudTrail events reach four EventBridge rules and the Python Lambda, while local replay runs the same engine against fictional samples](diagrams/reference-deployment.png)
+
+[Editable draw.io source](diagrams/reference-deployment.drawio)
 
 CloudTrail writes the management event. EventBridge matches it on the default bus in the region where the event was recorded and invokes the Lambda with the full envelope. The function unwraps `detail`, evaluates the enabled rules, updates the baseline after the rules have read it, and publishes one SNS message per finding.
+
+The Terraform stack creates four rules on the default bus: console sign-in, IAM writes named in the catalog, root IAM API calls, and selected Cognito user pool events. The console rule also selects `CheckMfa`. The Cognito rule also selects a few admin and hosted-UI event names that the current catalog does not evaluate. Those invocations return no finding. The root rule delivered by EventBridge is limited to IAM. The engine will flag a root write on another event source if that record is handed to it.
+
+The Lambda package loads `rules/detections.json`, which is compiled from `rules/detections.yaml`. Local replay reads the YAML directly.
 
 Local replay skips AWS. `scripts/replay.py` reads a fictional log, constructs the same engine with the in-memory store and the fixture IP table, and prints findings.
 
