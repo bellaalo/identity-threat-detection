@@ -9,7 +9,7 @@ The detector is a Python Lambda. EventBridge rules select the events. Thresholds
 | Rule | Signal |
 | --- | --- |
 | `aws_root_console_login` | Root user completed a console sign-in |
-| `aws_root_api_activity` | Root called a non-read-only API |
+| `aws_root_api_activity` | Root called a non-read-only IAM API. The engine also flags other sources if those events are delivered |
 | `aws_console_login_without_mfa` | IAM user or root signed in with `MFAUsed` `No` |
 | `aws_mfa_disabled` | MFA device removed, user pool MFA set to `OFF`, or every supplied Cognito factor disabled |
 | `aws_impossible_travel` | Successive console sign-ins are too far apart for the elapsed time |
@@ -25,25 +25,11 @@ Technique IDs were checked against MITRE ATT&CK on 2026-12-05. Control IDs were 
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  signin[Console sign-in]
-  iam[IAM API]
-  cognito[Cognito user pools]
-  signin --> trail[CloudTrail management trail]
-  iam --> trail
-  cognito --> trail
-  trail --> bus[EventBridge default bus]
-  bus --> rules[Sign-in, IAM, and Cognito rules]
-  rules --> lambda[Python Lambda]
-  catalog[Detection YAML] --> lambda
-  lambda --> state[DynamoDB baseline]
-  lambda --> sns[SNS findings]
-  trail --> bucket[S3 log bucket]
-  bucket --> athena[Athena review queries]
-```
+![Identity threat detection reference path: console sign-in, IAM, and Cognito events flow through CloudTrail to EventBridge and a Python Lambda, with a DynamoDB baseline, SNS findings, and an S3-to-Athena review path](docs/diagrams/detection-architecture.png)
 
-Field-level notes, including the EventBridge `detail-type` spelling difference between the EventBridge user guide (`Signin`) and the CloudTrail user guide (`Sign In`), are in [docs/event-formats.md](docs/event-formats.md). The rules match both strings. Operational limits are in [docs/architecture.md](docs/architecture.md).
+[Editable draw.io source](docs/diagrams/detection-architecture.drawio)
+
+The Lambda package reads the compiled JSON catalog. Edit `rules/detections.yaml`, then run `python scripts/compile_rules.py`. Field-level notes, including the EventBridge `detail-type` spelling difference between the EventBridge user guide (`Signin`) and the CloudTrail user guide (`Sign In`), are in [docs/event-formats.md](docs/event-formats.md). The rules match both strings. Operational limits are in [docs/architecture.md](docs/architecture.md).
 
 ## Layout
 
@@ -57,7 +43,7 @@ Field-level notes, including the EventBridge `detail-type` spelling difference b
 | `samples/` | Fictional CloudTrail file, JSONL, and one EventBridge envelope |
 | `scripts/replay.py` | Runs those files through the engine |
 | `docs/athena/` | Review queries for the same fields |
-| `tests/` | One test module per rule, plus catalog, replay, and Terraform-adjacent checks |
+| `tests/` | One test module per rule, plus catalog, handler, and replay checks |
 
 ## Run the demo locally
 

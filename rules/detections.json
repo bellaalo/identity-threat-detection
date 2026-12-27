@@ -47,7 +47,7 @@
       "enabled": true,
       "severity": "critical",
       "title": "Root user API activity",
-      "description": "The root user called an API. ConsoleLogin is covered by the root sign-in rule. Read-only calls are ignored. CheckMfa is not an API call.\n",
+      "description": "The root user called an API. ConsoleLogin is covered by the root sign-in rule. Read-only calls are ignored. CheckMfa is not an API call. The demo EventBridge rule currently delivers root IAM API calls. The engine also flags other event sources if those records are delivered.\n",
       "mitre": {
         "technique": "T1078.004",
         "name": "Valid Accounts: Cloud Accounts",
